@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bioestetic · Medicina Integrativa e Estética · Vila Velha</title>
+<meta name="description" content="Medicina integrativa e estética na Praia da Costa, Vila Velha. Avaliação individual: tratamos a causa, não o sintoma.">
+<meta name="theme-color" content="#F5EFE8">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Hanken+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F5EFE8; --paper-2:#ECE2D7; --ink:#2B201B; --ink-2:#4A3B33; --muted:#85736A;
+  --clay:#C07D63; --clay-deep:#9C5C45; --gold:#C9A86A; --line:rgba(43,32,27,.14);
+  --serif:"Instrument Serif", "Times New Roman", serif;
+  --sans:"Hanken Grotesk", system-ui, sans-serif;
+  --pad:clamp(20px,5vw,72px); --max:1240px;
+  --ease:cubic-bezier(.2,.7,.1,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-weight:400;font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+em{font-style:italic}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+.eyebrow{font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:500;color:var(--muted)}
+.serif{font-family:var(--serif);font-weight:400;letter-spacing:-.01em}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.02;letter-spacing:-.015em;text-wrap:balance}
+p{text-wrap:pretty}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:12px;min-height:52px;padding:0 26px;border-radius:999px;font-size:15px;font-weight:500;letter-spacing:.01em;transition:background .3s var(--ease),color .3s var(--ease),transform .3s var(--ease)}
+.btn svg{width:18px;height:18px;flex:none}
+.btn-primary{background:var(--ink);color:var(--paper)}
+.btn-primary:hover{background:var(--clay-deep)}
+.btn-ghost{padding:0 4px;min-height:44px;border-radius:0;border-bottom:1px solid var(--line)}
+.btn-ghost:hover{border-color:var(--ink)}
+.btn-ghost .arr{transition:transform .3s var(--ease)}
+.btn-ghost:hover .arr{transform:translateX(4px)}
+:focus-visible{outline:2px solid var(--clay);outline-offset:3px}
+
+/* nav */
+.nav{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .4s var(--ease),box-shadow .4s var(--ease)}
+.nav.solid{background:rgba(245,239,232,.92);backdrop-filter:saturate(1.2) blur(10px);-webkit-backdrop-filter:saturate(1.2) blur(10px);box-shadow:0 1px 0 var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:76px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{width:38px;height:38px;border-radius:50%}
+.brand span{font-family:var(--serif);font-size:24px;letter-spacing:.01em}
+.nav-links{display:flex;gap:34px;font-size:14px;color:var(--ink-2)}
+.nav-links a{position:relative;padding:6px 0}
+.nav-links a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
+.nav-links a:hover::after{transform:scaleX(1)}
+.nav .btn{min-height:44px;padding:0 20px;font-size:14px}
+
+/* hero */
+.hero{padding:140px 0 90px;position:relative}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(32px,6vw,96px);align-items:end}
+.hero h1{font-size:clamp(54px,8.4vw,124px);margin:26px 0 30px}
+.hero h1 em{color:var(--clay-deep)}
+.hero .lead{font-size:clamp(17px,1.4vw,19px);color:var(--ink-2);max-width:46ch;font-weight:300}
+.hero .lead strong{font-weight:500;color:var(--ink)}
+.hero .ctas{display:flex;flex-wrap:wrap;align-items:center;gap:18px 30px;margin-top:40px}
+.facts{display:flex;gap:0;margin-top:64px;border-top:1px solid var(--line)}
+.facts div{flex:1;padding:18px 20px 0 0;font-size:13.5px;color:var(--muted);line-height:1.45}
+.facts div+div{padding-left:20px;border-left:1px solid var(--line)}
+.facts b{display:block;font-family:var(--serif);font-weight:400;font-size:21px;color:var(--ink);margin-bottom:2px}
+.arch{position:relative;justify-self:end;width:100%;max-width:440px}
+.arch figure{aspect-ratio:4/5.6;border-radius:999px 999px 6px 6px;overflow:hidden;background:var(--paper-2)}
+.arch img{width:100%;height:100%;object-fit:cover;object-position:50% 8%;animation:settle 1.6s var(--ease) both}
+.arch .seal{position:absolute;left:-34px;bottom:56px;width:96px;height:96px;border-radius:50%;background:var(--clay);display:grid;place-items:center;box-shadow:0 0 0 8px var(--paper)}
+.arch .seal img{width:70%;height:70%;animation:none}
+.arch figcaption{margin-top:14px;font-size:12.5px;color:var(--muted);letter-spacing:.04em;text-align:right}
+@keyframes settle{from{transform:scale(1.08);opacity:0}to{transform:none;opacity:1}}
+
+/* manifesto */
+.manifesto{background:var(--paper-2);padding:clamp(90px,12vw,170px) 0}
+.manifesto p.big{font-family:var(--serif);font-size:clamp(34px,4.6vw,66px);line-height:1.1;letter-spacing:-.015em;max-width:20ch}
+.manifesto p.big em{color:var(--clay-deep)}
+.manifesto .row{display:grid;grid-template-columns:1fr 2.4fr;gap:40px}
+.manifesto .side{font-size:15px;color:var(--muted);max-width:28ch;padding-top:14px}
+
+/* method */
+.method{padding:clamp(100px,12vw,170px) 0}
+.method .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(40px,7vw,110px);align-items:start}
+.method .pic{position:sticky;top:110px}
+.method .pic figure{aspect-ratio:4/5;overflow:hidden;border-radius:4px}
+.method .pic img{width:100%;height:100%;object-fit:cover;object-position:50% 12%}
+.method .pic p{margin-top:16px;font-family:var(--serif);font-style:italic;font-size:20px;color:var(--ink-2);max-width:30ch}
+.method h2{font-size:clamp(44px,5.6vw,80px);margin:18px 0 22px}
+.method h2 em{color:var(--clay-deep)}
+.method .intro{color:var(--ink-2);font-weight:300;max-width:44ch;font-size:18px}
+.steps{list-style:none;margin-top:56px;border-top:1px solid var(--line)}
+.steps li{display:grid;grid-template-columns:84px 1fr;gap:12px;padding:30px 0;border-bottom:1px solid var(--line)}
+.steps .n{font-family:var(--serif);font-size:44px;line-height:1;color:var(--clay)}
+.steps h3{font-size:30px;margin-bottom:8px}
+.steps p{color:var(--ink-2);font-weight:300;max-width:46ch}
+.method .after{display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin-top:44px}
+.method .after small{color:var(--muted);font-size:14px}
+
+/* principles (dark) */
+.rules{background:var(--ink);color:var(--paper);padding:clamp(100px,12vw,170px) 0;position:relative;overflow:hidden}
+.rules .wrap{display:grid;grid-template-columns:1.25fr .75fr;gap:clamp(40px,7vw,110px);align-items:center}
+.rules .eyebrow{color:rgba(245,239,232,.55)}
+.rules h2{font-size:clamp(40px,5vw,72px);margin:18px 0 54px;max-width:15ch}
+.rules h2 em{color:var(--gold)}
+.rules ol{list-style:none;counter-reset:r}
+.rules li{counter-increment:r;display:grid;grid-template-columns:56px 1fr;gap:8px;padding:28px 0;border-top:1px solid rgba(245,239,232,.14)}
+.rules li::before{content:"0" counter(r);font-size:13px;letter-spacing:.12em;color:var(--gold);padding-top:10px}
+.rules li h3{font-size:clamp(26px,2.6vw,34px);margin-bottom:8px}
+.rules li p{color:rgba(245,239,232,.68);font-weight:300;max-width:48ch}
+.rules figure{aspect-ratio:3/4;border-radius:999px 999px 6px 6px;overflow:hidden}
+.rules figure img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;filter:saturate(.9)}
+.rules figcaption{margin-top:14px;font-family:var(--serif);font-style:italic;font-size:19px;color:rgba(245,239,232,.7)}
+
+/* behind */
+.behind{padding:clamp(100px,12vw,170px) 0}
+.behind .wrap{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;align-items:end}
+.behind .a{grid-column:1/7}
+.behind .a figure{aspect-ratio:4/5;overflow:hidden;border-radius:4px}
+.behind .a img{width:100%;height:100%;object-fit:cover;object-position:50% 0%}
+.behind .txt{grid-column:8/13;align-self:center}
+.behind h2{font-size:clamp(42px,5.2vw,76px);margin:18px 0 26px}
+.behind h2 em{color:var(--clay-deep)}
+.behind .txt p{color:var(--ink-2);font-weight:300;font-size:18px;max-width:40ch}
+.behind .txt p+p{margin-top:16px}
+.behind .small{margin-top:46px;display:flex;gap:20px;align-items:center}
+.behind .small figure{width:132px;aspect-ratio:1;overflow:hidden;border-radius:50%;flex:none}
+.behind .small img{width:100%;height:100%;object-fit:cover}
+.behind .small span{font-size:14px;color:var(--muted);max-width:26ch}
+
+/* faq */
+.faq{background:var(--paper-2);padding:clamp(100px,12vw,160px) 0}
+.faq .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(40px,7vw,110px)}
+.faq h2{font-size:clamp(42px,5vw,72px);margin:18px 0 22px}
+.faq h2 em{color:var(--clay-deep)}
+.faq .side p{color:var(--ink-2);font-weight:300;max-width:34ch;margin-bottom:30px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq details:first-child{border-top:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:26px 0;font-family:var(--serif);font-size:clamp(22px,2.1vw,27px);line-height:1.2}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary i{flex:none;width:28px;height:28px;border-radius:50%;border:1px solid var(--line);position:relative;transition:transform .4s var(--ease),background .3s}
+.faq summary i::before,.faq summary i::after{content:"";position:absolute;left:50%;top:50%;width:10px;height:1px;background:var(--ink);transform:translate(-50%,-50%)}
+.faq summary i::after{transform:translate(-50%,-50%) rotate(90deg);transition:transform .4s var(--ease)}
+.faq details[open] summary i{background:var(--ink)}
+.faq details[open] summary i::before{background:var(--paper)}
+.faq details[open] summary i::after{transform:translate(-50%,-50%) rotate(0);background:var(--paper)}
+.faq .ans{overflow:hidden}
+.faq .ans p{padding:0 56px 28px 0;color:var(--ink-2);font-weight:300;max-width:56ch}
+
+/* final */
+.final{background:var(--clay);color:var(--paper);padding:clamp(100px,13vw,180px) 0 0;overflow:hidden}
+.final .wrap{display:grid;grid-template-columns:1fr auto;gap:40px;align-items:end}
+.final h2{font-size:clamp(50px,8vw,120px);max-width:12ch}
+.final h2 em{color:#F3DCC6}
+.final p{margin-top:24px;font-size:18px;font-weight:300;max-width:42ch;color:rgba(245,239,232,.88)}
+.final .btn{background:var(--paper);color:var(--ink);margin-top:40px}
+.final .btn:hover{background:var(--ink);color:var(--paper)}
+.final .mono{width:clamp(120px,16vw,210px);opacity:.95}
+footer{margin-top:clamp(90px,11vw,150px);border-top:1px solid rgba(245,239,232,.25);padding:34px 0 40px;font-size:14px;color:rgba(245,239,232,.85)}
+footer .wrap{display:flex !important;justify-content:space-between;gap:24px;flex-wrap:wrap}
+footer a{border-bottom:1px solid rgba(245,239,232,.35)}
+footer a:hover{border-color:var(--paper)}
+footer .cols{display:flex;gap:44px;flex-wrap:wrap}
+footer .cols div span{display:block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;opacity:.65;margin-bottom:6px}
+.final .credit{font-size:12px;margin:0;opacity:.65;align-self:end}
+
+/* mobile sticky cta */
+.dock{position:fixed;left:12px;right:12px;bottom:12px;z-index:60;display:none;transform:translateY(130%);transition:transform .45s var(--ease)}
+.dock.on{transform:none}
+.dock a{display:flex;justify-content:center;align-items:center;gap:10px;min-height:54px;border-radius:999px;background:var(--ink);color:var(--paper);font-weight:500;box-shadow:0 10px 30px rgba(43,32,27,.25)}
+.dock svg{width:18px;height:18px}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(26px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.08s}.rv.d2{transition-delay:.16s}.rv.d3{transition-delay:.24s}
+
+@media (max-width:980px){
+  .nav-links{display:none}
+  .hero{padding:112px 0 70px}
+  .hero .wrap,.method .wrap,.rules .wrap,.faq .wrap,.manifesto .row{grid-template-columns:1fr}
+  .arch{justify-self:start;max-width:none;order:-1}
+  .arch figure{aspect-ratio:4/4.4}
+  .arch .seal{left:auto;right:18px;bottom:-30px;width:80px;height:80px}
+  .arch figcaption{display:none}
+  .hero h1{margin-top:44px}
+  .method .pic{position:static}
+  .method .pic figure{aspect-ratio:4/3.6}
+  .rules figure{aspect-ratio:4/4;max-width:420px}
+  .behind .a,.behind .txt{grid-column:1/-1}
+  .final .wrap{grid-template-columns:1fr}
+  .final .mono{display:none}
+  .dock{display:block}
+  footer{padding-bottom:100px}
+}
+@media (max-width:560px){
+  body{font-size:16px}
+  .nav .btn{display:none}
+  .facts{flex-direction:column;margin-top:44px}
+  .facts div,.facts div+div{padding:16px 0;border-left:0;border-bottom:1px solid var(--line)}
+  .steps li{grid-template-columns:56px 1fr}
+  .steps .n{font-size:34px}
+  .steps h3{font-size:26px}
+  .rules li{grid-template-columns:40px 1fr}
+  .faq .ans p{padding-right:0}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none !important;transition:none !important;scroll-behavior:auto !important}
+  .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.9-4.45 9.9-9.91A9.86 9.86 0 0 0 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.23 8.23 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.24-8.24 8.24Zm4.52-6.17c-.25-.12-1.47-.72-1.69-.8-.23-.09-.39-.13-.56.12-.16.25-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.16.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.42h-.48a.92.92 0 0 0-.66.31c-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.08.15-1.18-.06-.11-.23-.17-.48-.29Z"/></symbol>
+</svg>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Bioestetic, início"><img src="assets/logo.jpg" alt=""><span>Bioestetic</span></a>
+    <nav class="nav-links" aria-label="Seções">
+      <a href="#metodo">O método</a>
+      <a href="#principios">Princípios</a>
+      <a href="#clinica">A clínica</a>
+      <a href="#duvidas">Dúvidas</a>
+    </nav>
+    <a class="btn btn-primary js-wa" href="#" data-msg="Olá! Vim pelo site e quero agendar uma avaliação.">Agendar avaliação</a>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow rv">Medicina integrativa &amp; estética · Praia da Costa, Vila Velha</p>
+      <h1 class="rv d1">Tratamos a causa, <em>não o sintoma.</em></h1>
+      <p class="lead rv d2">Antes de qualquer protocolo, uma avaliação de verdade. Aqui <strong>ninguém recebe um plano pronto</strong>: o seu nasce da sua história.</p>
+      <div class="ctas rv d3">
+        <a class="btn btn-primary js-wa" href="#" data-msg="Olá! Vim pelo site e quero agendar uma avaliação."><svg><use href="#wa"/></svg>Agendar minha avaliação</a>
+        <a class="btn btn-ghost" href="#metodo">Como funciona <span class="arr">→</span></a>
+      </div>
+      <div class="facts rv d3">
+        <div><b>Individual</b>Atendimento com hora marcada</div>
+        <div><b>Avaliação primeiro</b>Protocolo só se fizer sentido</div>
+        <div><b>Acompanhamento</b>O plano evolui com você</div>
+      </div>
+    </div>
+    <div class="arch">
+      <figure><img src="assets/retrato-metodo.jpg" alt="Profissional da Bioestetic de blazer claro, segurando um tablet na clínica"></figure>
+      <div class="seal"><img src="assets/logo.jpg" alt=""></div>
+      <figcaption>Bioestetic · Vila Velha, ES</figcaption>
+    </div>
+  </div>
+</section>
+
+<section class="manifesto">
+  <div class="wrap row">
+    <p class="side eyebrow rv">O olhar da Bioestetic</p>
+    <p class="big rv d1">O que aparece no espelho quase sempre começa antes: <em>na rotina, na saúde, na história</em> de cada corpo. É por aí que a gente começa.</p>
+  </div>
+</section>
+
+<section class="method" id="metodo">
+  <div class="wrap">
+    <div class="pic rv">
+      <figure><img src="assets/retrato-plano.jpg" alt="Profissional da Bioestetic sorrindo, sentada em poltrona na clínica" loading="lazy"></figure>
+      <p>Quem decide o seu plano é quem te avaliou. Por dentro, não por catálogo.</p>
+    </div>
+    <div>
+      <p class="eyebrow rv">O método</p>
+      <h2 class="rv d1">Rejuvene 360, <em>passo a passo.</em></h2>
+      <p class="intro rv d2">Não é um pacote. É um jeito de decidir: olhar o todo antes de mexer na parte.</p>
+      <ol class="steps">
+        <li class="rv"><span class="n">01</span><div><h3>Escuta</h3><p>Tudo começa com conversa. Sua queixa, sua rotina, o que você já tentou. Sem pressa e sem julgamento.</p></div></li>
+        <li class="rv"><span class="n">02</span><div><h3>Investigação da causa</h3><p>Antes de tratar o que se vê, entender o que está por trás. Pele, corpo e bem-estar lidos como um sistema só.</p></div></li>
+        <li class="rv"><span class="n">03</span><div><h3>Um plano só seu</h3><p>Com a causa clara, o plano é desenhado para o seu caso, com etapas, ordem e expectativas explicadas na sua frente.</p></div></li>
+        <li class="rv"><span class="n">04</span><div><h3>Acompanhamento</h3><p>O cuidado não termina na primeira sessão. Sua evolução é acompanhada e o plano, ajustado quando precisa.</p></div></li>
+      </ol>
+      <div class="after rv">
+        <a class="btn btn-primary js-wa" href="#" data-msg="Olá! Quero conhecer o Método Rejuvene 360 e agendar uma avaliação."><svg><use href="#wa"/></svg>Começar pela avaliação</a>
+        <small>Você decide os próximos passos, sem pressão.</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="rules" id="principios">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow rv">Regras da casa</p>
+      <h2 class="rv d1">O que a gente <em>não faz</em>, nem para fechar um atendimento.</h2>
+      <ol>
+        <li class="rv"><div><h3>Indicar sem avaliar.</h3><p>Nenhuma indicação nasce de uma foto, de uma mensagem ou de um catálogo. Nasce da sua avaliação, presencial e individual.</p></div></li>
+        <li class="rv"><div><h3>Repetir o mesmo plano para todo mundo.</h3><p>Mesma queixa não significa mesma causa. Plano igual para todas não foi feito para ninguém.</p></div></li>
+        <li class="rv"><div><h3>Prometer resultado.</h3><p>Você ouve com transparência o que esperar de cada etapa, no ritmo do seu corpo. Sem milagre, sem prazo garantido.</p></div></li>
+      </ol>
+    </div>
+    <div class="rv d2">
+      <figure><img src="assets/retrato-principios.jpg" alt="Retrato da profissional da Bioestetic de blazer verde-escuro" loading="lazy"></figure>
+      <figcaption>Dito olhando no olho.</figcaption>
+    </div>
+  </div>
+</section>
+
+<section class="behind" id="clinica">
+  <div class="wrap">
+    <div class="a rv"><figure><img src="assets/abraco.jpg" alt="Abraço entre a profissional da Bioestetic e uma paciente" loading="lazy"></figure></div>
+    <div class="txt">
+      <p class="eyebrow rv">Bastidores</p>
+      <h2 class="rv d1">Não é apenas <em>um trabalho.</em></h2>
+      <p class="rv d2">Por trás de cada plano existe uma pessoa que foi ouvida antes de ser atendida. É esse cuidado, o de perto, que sustenta tudo o que a Bioestetic faz.</p>
+      <p class="rv d2">Da primeira conversa ao acompanhamento: com tempo, com escuta e nunca com fórmula pronta.</p>
+      <div class="small rv d3">
+        <span>Acompanhe o dia a dia em <a class="btn-ghost" href="https://instagram.com/clinbioestetic" target="_blank" rel="noopener" style="border-bottom:1px solid var(--line);color:var(--ink)">@clinbioestetic</a></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="faq" id="duvidas">
+  <div class="wrap">
+    <div class="side">
+      <p class="eyebrow rv">Dúvidas</p>
+      <h2 class="rv d1">Antes de <em>agendar.</em></h2>
+      <p class="rv d2">Não achou o que procurava? Chama no WhatsApp, conta o que você busca e a gente te orienta por lá.</p>
+      <a class="btn btn-ghost rv d3 js-wa" href="#" data-msg="Olá! Tenho uma dúvida antes de agendar.">Perguntar no WhatsApp <span class="arr">→</span></a>
+    </div>
+    <div class="rv d1">
+      <details><summary>Preciso passar por avaliação antes de qualquer cuidado?<i></i></summary><div class="ans"><p>Sim, é a regra número um da casa. É na avaliação individual que entendemos a sua história e a causa do que te incomoda, para só então indicar o que faz sentido.</p></div></details>
+      <details><summary>Na primeira consulta já saio com um plano?<i></i></summary><div class="ans"><p>Você sai com clareza: o que foi entendido na avaliação, quais são os próximos passos e em que ordem. Nada decidido antes de te conhecer.</p></div></details>
+      <details><summary>O plano é igual para todas as pacientes?<i></i></summary><div class="ans"><p>Não. Duas pessoas com a mesma queixa podem ter causas e caminhos completamente diferentes. O plano é desenhado para uma pessoa só: você.</p></div></details>
+      <details><summary>Vocês garantem resultado em quanto tempo?<i></i></summary><div class="ans"><p>Não trabalhamos com promessa de resultado nem prazo garantido. Na avaliação você entende, com transparência, o que esperar de cada etapa.</p></div></details>
+      <details><summary>Onde fica a clínica e como agendo?<i></i></summary><div class="ans"><p>Na Rua Dr. Jairo de Matos Pereira, 600, sala 407, Praia da Costa, Vila Velha. O atendimento é com hora marcada: é só chamar no WhatsApp e escolher o melhor horário.</p></div></details>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <div>
+      <h2 class="rv">O primeiro passo é <em>uma conversa.</em></h2>
+      <p class="rv d1">Agende sua avaliação individual e descubra o que está por trás do que você vê no espelho.</p>
+      <a class="btn rv d2 js-wa" href="#" data-msg="Olá! Vim pelo site e quero agendar uma avaliação."><svg><use href="#wa"/></svg>Chamar no WhatsApp</a>
+    </div>
+    <img class="mono rv d2" src="assets/logo.jpg" alt="Monograma Bioestetic">
+  </div>
+  <footer>
+    <div class="wrap">
+      <div class="cols">
+        <div><span>Endereço</span><a href="https://maps.google.com/?q=Rua+Doutor+Jairo+de+Matos+Pereira,+600,+Praia+da+Costa,+Vila+Velha+-+ES" target="_blank" rel="noopener">R. Dr. Jairo de Matos Pereira, 600 · sala 407</a><br>Praia da Costa · Vila Velha, ES</div>
+        <div><span>Contato</span><a class="js-wa" href="#" data-msg="Olá! Vim pelo site.">WhatsApp</a><br><a href="https://instagram.com/clinbioestetic" target="_blank" rel="noopener">@clinbioestetic</a></div>
+      </div>
+      <p class="credit">© Bioestetic · Prévia conceitual por Pontuall</p>
+    </div>
+  </footer>
+</section>
+
+</main>
+
+<div class="dock" id="dock"><a class="js-wa" href="#" data-msg="Olá! Vim pelo site e quero agendar uma avaliação."><svg><use href="#wa"/></svg>Agendar avaliação</a></div>
+
+<script>
+(function(){
+  var PHONE = "5527999417253";
+  document.querySelectorAll(".js-wa").forEach(function(a){
+    a.href = "https://wa.me/" + PHONE + "?text=" + encodeURIComponent(a.dataset.msg || "Olá!");
+    a.target = "_blank"; a.rel = "noopener";
+  });
+  var nav = document.getElementById("nav"), dock = document.getElementById("dock");
+  function onScroll(){
+    var y = window.scrollY;
+    nav.classList.toggle("solid", y > 24);
+    var nearEnd = (window.innerHeight + y) > document.body.scrollHeight - 420;
+    dock.classList.toggle("on", y > 140 && !nearEnd);
+  }
+  onScroll(); window.addEventListener("scroll", onScroll, {passive:true});
+  var els = document.querySelectorAll(".rv");
+  if ("IntersectionObserver" in window){
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target);} });
+    }, {rootMargin:"0px 0px -8% 0px", threshold:.08});
+    els.forEach(function(el){ io.observe(el); });
+  } else els.forEach(function(el){ el.classList.add("in"); });
+  // accordion: one open at a time
+  var ds = document.querySelectorAll(".faq details");
+  ds.forEach(function(d){ d.addEventListener("toggle", function(){ if(d.open) ds.forEach(function(o){ if(o!==d) o.open=false; }); }); });
+})();
+</script>
+</body>
+</html>
